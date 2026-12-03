@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ridemate.controllers.ProfileController" styleClass="page-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar">
+            <padding><Insets top="16" right="28" bottom="16" left="28"/></padding>
+            <Label text="RIDEMATE" styleClass="brand-title"/>
+            <Label text="MY PROFILE" styleClass="topbar-subtitle"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Back to dashboard" onAction="#goBack" styleClass="button-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <HBox alignment="TOP_CENTER">
+                <VBox spacing="20" maxWidth="780" prefWidth="780" HBox.hgrow="SOMETIMES">
+                    <padding><Insets top="28" right="30" bottom="30" left="30"/></padding>
+
+                    <!-- Identity summary -->
+                    <HBox spacing="18" alignment="CENTER_LEFT" styleClass="card">
+                        <StackPane fx:id="avatarHolder"/>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label fx:id="nameLabel" styleClass="profile-name"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label fx:id="roleBadge" styleClass="badge, badge-role"/>
+                                <Label fx:id="verifiedBadge" styleClass="badge"/>
+                                <Label fx:id="memberSinceLabel" styleClass="muted-text"/>
+                            </HBox>
+                        </VBox>
+                        <VBox fx:id="ratingBox" spacing="2" alignment="CENTER_RIGHT" visible="false" managed="false">
+                            <Label text="DRIVER RATING" styleClass="stat-label"/>
+                            <Label fx:id="ratingLabel" styleClass="stat-value-small"/>
+                            <Label fx:id="ratingCountLabel" styleClass="muted-text"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Edit form -->
+                    <VBox spacing="12" styleClass="card">
+                        <Label text="Edit your information" styleClass="section-title"/>
+
+                        <Label text="FULL NAME" styleClass="field-caption"/>
+                        <TextField fx:id="nameField"/>
+
+                        <Label text="PHONE NUMBER" styleClass="field-caption"/>
+                        <TextField fx:id="phoneField"/>
+
+                        <Label text="EMAIL ADDRESS" styleClass="field-caption"/>
+                        <TextField fx:id="emailField" disable="true"/>
+                        <Label text="Your email is your sign-in identity and the address your verification is tied to, so it can't be changed here."
+                               wrapText="true" styleClass="muted-text"/>
+
+                        <VBox fx:id="driverFields" spacing="12" visible="false" managed="false">
+                            <Label text="VEHICLE TYPE" styleClass="field-caption"/>
+                            <ComboBox fx:id="vehicleTypeBox" maxWidth="Infinity"/>
+                            <Label text="VEHICLE REGISTRATION NUMBER" styleClass="field-caption"/>
+                            <TextField fx:id="vehicleRegistrationField"/>
+                        </VBox>
+
+                        <Label fx:id="statusLabel" wrapText="true" styleClass="error-text"/>
+
+                        <HBox spacing="10">
+                            <Button fx:id="saveButton" text="Save changes" onAction="#handleSave" styleClass="button-primary"/>
+                            <Button fx:id="resetButton" text="Reset" onAction="#handleReset" styleClass="button-ghost"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Reviews (drivers only) -->
+                    <VBox fx:id="reviewsCard" spacing="12" styleClass="card" visible="false" managed="false">
+                        <Label text="Recent reviews" styleClass="section-title"/>
+                        <ListView fx:id="reviewList" prefHeight="230">
+                            <placeholder>
+                                <Label styleClass="empty-state" text="No reviews yet. Passengers can review you after a completed ride."/>
+                            </placeholder>
+                        </ListView>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

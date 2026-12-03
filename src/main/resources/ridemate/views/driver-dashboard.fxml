@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ridemate.controllers.DriverDashboardController" styleClass="page-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar">
+            <padding><Insets top="16" right="28" bottom="16" left="28"/></padding>
+            <Label text="RIDEMATE" styleClass="brand-title"/>
+            <Label text="DRIVER" styleClass="topbar-subtitle"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="availabilityLabel" styleClass="topbar-info"/>
+            <Button fx:id="availabilityButton" onAction="#handleToggleAvailability" styleClass="button-secondary"/>
+            <Button fx:id="messagesButton" text="Messages" onAction="#openMessages" styleClass="button-secondary"/>
+            <Button text="My profile" onAction="#openProfile" styleClass="button-secondary"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="button-logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <VBox spacing="20">
+                <padding><Insets top="26" right="30" bottom="30" left="30"/></padding>
+
+                <VBox spacing="4">
+                    <Label fx:id="greetingLabel" styleClass="page-title"/>
+                    <Label fx:id="vehicleLabel" styleClass="muted-text"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox styleClass="stat-card, hover-lift" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="COMPLETED RIDES" styleClass="stat-label"/>
+                        <Label fx:id="completedRidesLabel" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, hover-lift" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="TOTAL EARNINGS" styleClass="stat-label"/>
+                        <Label fx:id="earningsLabel" styleClass="stat-value-green"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, hover-lift" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="MY RATING" styleClass="stat-label"/>
+                        <Label fx:id="ratingLabel" styleClass="stat-value"/>
+                        <Label fx:id="ratingCountLabel" styleClass="muted-text"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Active ride -->
+                <VBox fx:id="activeRideCard" spacing="10" styleClass="highlight-card" visible="false" managed="false">
+                    <Label text="ACTIVE RIDE" styleClass="field-caption"/>
+                    <Label fx:id="activeRideLabel" wrapText="true" styleClass="section-title"/>
+                    <Label fx:id="activeRideDetail" wrapText="true" styleClass="muted-text"/>
+                    <HBox spacing="10">
+                        <Button fx:id="completeButton" text="Complete ride" onAction="#handleCompleteRide" styleClass="button-success"/>
+                        <Button text="Open chat" onAction="#handleOpenActiveChat" styleClass="button-accent"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Incoming requests -->
+                <VBox spacing="12" styleClass="card">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Incoming ride requests" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="rejectButton" text="Reject" onAction="#handleRejectRide" styleClass="button-danger"/>
+                        <Button fx:id="acceptButton" text="Accept" onAction="#handleAcceptRide" styleClass="button-success"/>
+                    </HBox>
+                    <ListView fx:id="requestList" prefHeight="230" minHeight="170">
+                        <placeholder>
+                            <Label fx:id="requestPlaceholder" wrapText="true" styleClass="empty-state"/>
+                        </placeholder>
+                    </ListView>
+                </VBox>
+
+                <!-- History -->
+                <VBox spacing="12" styleClass="card">
+                    <Label text="Ride history" styleClass="section-title"/>
+                    <ListView fx:id="historyList" prefHeight="260" minHeight="170">
+                        <placeholder>
+                            <Label styleClass="empty-state" text="Rides you accept will appear here."/>
+                        </placeholder>
+                    </ListView>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

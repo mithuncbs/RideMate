@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ridemate.controllers.VerifyController" styleClass="page-root">
+    <center>
+        <StackPane>
+            <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+            <VBox alignment="TOP_LEFT" spacing="14" maxWidth="500" maxHeight="-Infinity" styleClass="card">
+                <padding><Insets top="30" right="34" bottom="30" left="34"/></padding>
+
+                <Label text="RideMate" style="-fx-text-fill: #1769aa; -fx-font-size: 15px; -fx-font-weight: 900;"/>
+                <Label text="Verify your account" styleClass="page-title"/>
+                <Label fx:id="subtitle" wrapText="true" styleClass="muted-text"/>
+
+                <VBox fx:id="demoBox" spacing="6" styleClass="demo-banner">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="DEMO MODE" styleClass="demo-tag"/>
+                        <Label text="No email or SMS is sent by this project." styleClass="demo-text"/>
+                    </HBox>
+                    <Label fx:id="demoHint" wrapText="true" styleClass="demo-text"/>
+                    <Label fx:id="demoCode" styleClass="demo-code"/>
+                </VBox>
+
+                <Label text="ENTER THE 6-DIGIT CODE" styleClass="field-caption"/>
+                <HBox fx:id="otpHolder" alignment="CENTER_LEFT"/>
+
+                <HBox spacing="14" alignment="CENTER_LEFT">
+                    <Label fx:id="countdownLabel" styleClass="countdown"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="attemptsLabel" styleClass="muted-text"/>
+                </HBox>
+
+                <Label fx:id="statusLabel" wrapText="true" styleClass="error-text"/>
+
+                <Button fx:id="verifyButton" text="Verify" onAction="#handleVerify" maxWidth="Infinity" styleClass="button-primary"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Button fx:id="resendButton" text="Resend code" onAction="#handleResend" styleClass="button-ghost"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Hyperlink text="Back to sign in" onAction="#backToLogin"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

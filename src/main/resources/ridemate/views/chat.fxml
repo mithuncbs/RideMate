@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="root" fx:controller="ridemate.controllers.ChatController"
+            stylesheets="@../styles/chat.css" styleClass="chat-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="topbar">
+            <padding><Insets top="16" right="28" bottom="16" left="28"/></padding>
+            <Label text="RIDEMATE" styleClass="brand-title"/>
+            <Label text="MESSAGES" styleClass="topbar-subtitle"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Back to dashboard" onAction="#goBack" styleClass="button-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox>
+            <!-- LEFT: conversations -->
+            <VBox styleClass="chat-sidebar" minWidth="300" prefWidth="340" maxWidth="340" spacing="8">
+                <HBox alignment="CENTER_LEFT" styleClass="chat-sidebar-header">
+                    <Label text="Chats" styleClass="chat-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="themeButton" onAction="#toggleTheme" styleClass="chat-icon-button" text="Dark mode"/>
+                </HBox>
+                <VBox>
+                    <padding><Insets left="16" right="16" bottom="4"/></padding>
+                    <TextField fx:id="searchField" promptText="Search conversations" styleClass="chat-search"/>
+                </VBox>
+                <ListView fx:id="conversationList" VBox.vgrow="ALWAYS" styleClass="chat-list">
+                    <placeholder>
+                        <Label fx:id="listPlaceholder" text="No conversations yet" wrapText="true" styleClass="chat-empty-text"/>
+                    </placeholder>
+                </ListView>
+            </VBox>
+
+            <!-- RIGHT: active conversation -->
+            <StackPane HBox.hgrow="ALWAYS" styleClass="chat-main">
+
+                <VBox fx:id="conversationPane" visible="false" managed="false">
+                    <HBox fx:id="chatHeader" alignment="CENTER_LEFT" spacing="12" styleClass="chat-header">
+                        <StackPane fx:id="headerAvatarHolder"/>
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label fx:id="headerName" styleClass="chat-header-name"/>
+                            <Label fx:id="headerRide" styleClass="chat-header-sub"/>
+                        </VBox>
+                        <Label fx:id="headerStatus"/>
+                    </HBox>
+
+                    <ScrollPane fx:id="messageScroll" fitToWidth="true" hbarPolicy="NEVER"
+                                VBox.vgrow="ALWAYS" styleClass="chat-scroll">
+                        <VBox fx:id="messageBox" spacing="6" styleClass="chat-messages"/>
+                    </ScrollPane>
+
+                    <HBox fx:id="readOnlyBanner" alignment="CENTER_LEFT" styleClass="chat-banner" visible="false" managed="false">
+                        <Label fx:id="readOnlyText" wrapText="true" styleClass="chat-banner-text"/>
+                    </HBox>
+
+                    <VBox fx:id="composerBox" spacing="6" styleClass="chat-composer">
+                        <HBox spacing="10" alignment="BOTTOM_LEFT">
+                            <TextArea fx:id="messageInput" promptText="Write a message…" wrapText="true"
+                                      prefRowCount="2" HBox.hgrow="ALWAYS" styleClass="chat-input"/>
+                            <Button fx:id="sendButton" text="Send" onAction="#sendMessage" styleClass="chat-send"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Enter to send · Shift+Enter for a new line" styleClass="chat-hint"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="charCounter" styleClass="chat-counter"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <VBox fx:id="emptyPane" alignment="CENTER" spacing="8" maxWidth="360">
+                    <Label fx:id="emptyTitle" text="Select a conversation" styleClass="chat-empty-title"/>
+                    <Label fx:id="emptyText" wrapText="true" styleClass="chat-empty-text"
+                           text="Chats open automatically when a driver accepts a ride, and stay readable after the ride ends."/>
+                </VBox>
+            </StackPane>
+        </HBox>
+    </center>
+</BorderPane>

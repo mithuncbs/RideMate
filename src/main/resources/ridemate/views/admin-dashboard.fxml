@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ridemate.controllers.AdminController" styleClass="page-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar">
+            <padding><Insets top="16" right="28" bottom="16" left="28"/></padding>
+            <Label text="RIDEMATE" styleClass="brand-title"/>
+            <Label text="ADMINISTRATOR" styleClass="topbar-subtitle"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="adminNameLabel" styleClass="topbar-info"/>
+            <Button text="Logout" onAction="#logout" styleClass="button-logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <padding><Insets top="14" right="24" bottom="20" left="24"/></padding>
+
+            <Tab text="Overview">
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                    <VBox spacing="16">
+                        <padding><Insets top="16" right="4" bottom="10" left="4"/></padding>
+                        <Label text="System overview" styleClass="page-title"/>
+                        <Label text="Every figure below is counted live from the database." styleClass="muted-text"/>
+                        <FlowPane fx:id="overviewPane" hgap="16" vgap="16"/>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <Tab text="Passengers">
+                <VBox fx:id="passengersPane" spacing="12">
+                    <padding><Insets top="16" right="4" bottom="4" left="4"/></padding>
+                </VBox>
+            </Tab>
+
+            <Tab text="Drivers">
+                <VBox fx:id="driversPane" spacing="12">
+                    <padding><Insets top="16" right="4" bottom="4" left="4"/></padding>
+                </VBox>
+            </Tab>
+
+            <Tab text="Locations">
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                    <HBox spacing="20">
+                        <padding><Insets top="16" right="4" bottom="10" left="4"/></padding>
+                        <VBox spacing="12" styleClass="card" prefWidth="380" minWidth="320" maxWidth="420">
+                            <Label text="Manage locations" styleClass="section-title"/>
+                            <Label text="LOCATION NAME" styleClass="field-caption"/>
+                            <TextField fx:id="locationNameField"/>
+                            <Label text="DISTANCE FROM BASE (KM)" styleClass="field-caption"/>
+                            <TextField fx:id="distanceField"/>
+                            <HBox spacing="10">
+                                <Button text="Add" onAction="#addLocation" styleClass="button-primary"/>
+                                <Button text="Update selected" onAction="#updateLocation" styleClass="button-accent"/>
+                            </HBox>
+                            <HBox spacing="10">
+                                <Button text="Activate" onAction="#activateLocation" styleClass="button-success"/>
+                                <Button text="Deactivate" onAction="#deactivateLocation" styleClass="button-danger"/>
+                            </HBox>
+                        </VBox>
+                        <VBox spacing="12" styleClass="card" HBox.hgrow="ALWAYS">
+                            <Label text="All locations" styleClass="section-title"/>
+                            <ListView fx:id="locationListView" prefHeight="340"/>
+                        </VBox>
+                    </HBox>
+                </ScrollPane>
+            </Tab>
+
+            <Tab text="Fare rules">
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                    <HBox>
+                        <padding><Insets top="16" right="4" bottom="10" left="4"/></padding>
+                        <VBox spacing="12" styleClass="card" prefWidth="420" maxWidth="460">
+                            <Label text="Fare rules" styleClass="section-title"/>
+                            <Label text="VEHICLE TYPE" styleClass="field-caption"/>
+                            <ComboBox fx:id="vehicleBox" maxWidth="Infinity"/>
+                            <Label text="BASE FARE" styleClass="field-caption"/>
+                            <TextField fx:id="baseFareField"/>
+                            <Label text="PER KM RATE" styleClass="field-caption"/>
+                            <TextField fx:id="perKmField"/>
+                            <Label text="MINIMUM FARE" styleClass="field-caption"/>
+                            <TextField fx:id="minimumFareField"/>
+                            <Label text="MULTIPLIER" styleClass="field-caption"/>
+                            <TextField fx:id="multiplierField"/>
+                            <Button text="Save fare rule" onAction="#saveFareRule" styleClass="button-primary"/>
+                        </VBox>
+                    </HBox>
+                </ScrollPane>
+            </Tab>
+
+            <Tab text="Audit log">
+                <VBox fx:id="auditPane" spacing="12">
+                    <padding><Insets top="16" right="4" bottom="4" left="4"/></padding>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="page-root">
+            <padding><Insets top="0" right="28" bottom="10" left="28"/></padding>
+            <Label fx:id="statusLabel" wrapText="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>

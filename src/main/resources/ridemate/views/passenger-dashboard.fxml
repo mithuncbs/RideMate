@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ridemate.controllers.PassengerDashboardController" styleClass="page-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar">
+            <padding><Insets top="16" right="28" bottom="16" left="28"/></padding>
+            <Label text="RIDEMATE" styleClass="brand-title"/>
+            <Label text="PASSENGER" styleClass="topbar-subtitle"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="messagesButton" text="Messages" onAction="#openMessages" styleClass="button-secondary"/>
+            <Button text="My profile" onAction="#openProfile" styleClass="button-secondary"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="button-logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <VBox spacing="20">
+                <padding><Insets top="26" right="30" bottom="30" left="30"/></padding>
+
+                <VBox spacing="4">
+                    <Label fx:id="greetingLabel" styleClass="page-title"/>
+                    <Label text="Book a ride, pick an available driver, and follow every ride from request to completion." styleClass="muted-text"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox styleClass="stat-card, hover-lift" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="TOTAL RIDES" styleClass="stat-label"/>
+                        <Label fx:id="totalRidesLabel" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, hover-lift" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="COMPLETED" styleClass="stat-label"/>
+                        <Label fx:id="completedRidesLabel" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, hover-lift" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="ACTIVE NOW" styleClass="stat-label"/>
+                        <Label fx:id="activeRidesLabel" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, hover-lift" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="TOTAL SPENT" styleClass="stat-label"/>
+                        <Label fx:id="totalSpentLabel" styleClass="stat-value-green"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="20" alignment="TOP_LEFT">
+                    <!-- Book a ride -->
+                    <VBox spacing="12" styleClass="card" prefWidth="400" minWidth="340" maxWidth="440">
+                        <Label text="Book a ride" styleClass="section-title"/>
+
+                        <Label text="PICKUP" styleClass="field-caption"/>
+                        <ComboBox fx:id="pickupBox" promptText="Choose pickup" maxWidth="Infinity"/>
+
+                        <Label text="DESTINATION" styleClass="field-caption"/>
+                        <ComboBox fx:id="destinationBox" promptText="Choose destination" maxWidth="Infinity"/>
+
+                        <Label text="VEHICLE TYPE" styleClass="field-caption"/>
+                        <ComboBox fx:id="vehicleBox" promptText="Choose vehicle" maxWidth="Infinity"/>
+
+                        <Label fx:id="fareLabel" text="Estimated fare: —" styleClass="section-title"/>
+                        <Label fx:id="statusLabel" wrapText="true" styleClass="status-text"/>
+
+                        <Button text="Calculate fare" onAction="#handleCalculateFare" maxWidth="Infinity" styleClass="button-accent"/>
+                        <Button fx:id="requestButton" text="Request a ride (any driver)" onAction="#handleRequestRide"
+                                maxWidth="Infinity" styleClass="button-primary"/>
+                    </VBox>
+
+                    <!-- Available drivers (direct booking) -->
+                    <VBox spacing="12" styleClass="card" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Available drivers" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="driverCountLabel" styleClass="muted-text"/>
+                        </HBox>
+                        <Label text="Choose a driver to send your request to them directly. Only drivers online with the selected vehicle type are listed."
+                               wrapText="true" styleClass="muted-text"/>
+                        <ListView fx:id="driverList" prefHeight="250" minHeight="200" VBox.vgrow="ALWAYS">
+                            <placeholder>
+                                <Label fx:id="driverPlaceholder" wrapText="true" styleClass="empty-state"
+                                       text="No drivers are online for this vehicle type right now."/>
+                            </placeholder>
+                        </ListView>
+                        <Button fx:id="bookDriverButton" text="Book selected driver" onAction="#handleBookDriver"
+                                maxWidth="Infinity" styleClass="button-accent"/>
+                    </VBox>
+                </HBox>
+
+                <!-- My rides -->
+                <VBox spacing="12" styleClass="card">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="My rides" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="chatButton" text="Open chat" onAction="#handleOpenChat" styleClass="button-accent"/>
+                        <Button fx:id="rateButton" text="Rate driver" onAction="#handleRateDriver" styleClass="button-success"/>
+                        <Button fx:id="cancelButton" text="Cancel ride" onAction="#handleCancelRide" styleClass="button-danger"/>
+                    </HBox>
+                    <ListView fx:id="rideHistoryList" prefHeight="300" minHeight="200">
+                        <placeholder>
+                            <Label wrapText="true" styleClass="empty-state"
+                                   text="You haven't requested any rides yet.&#10;Use “Book a ride” above to get started."/>
+                        </placeholder>
+                    </ListView>
+                    <Label fx:id="rideHintLabel" styleClass="muted-text" wrapText="true"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
