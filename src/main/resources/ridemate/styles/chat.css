@@ -1,0 +1,126 @@
+/* RideMate chat — every colour comes from the variables below, so light and dark are two
+   hand-tuned palettes (not an inversion). Toggle by adding/removing the style class "dark". */
+
+.chat-root {
+    -c-bg: #f1f5fb;
+    -c-panel: #ffffff;
+    -c-panel-alt: #eef3f9;
+    -c-border: #e1e8f0;
+    -c-text: #14243d;
+    -c-muted: #78889f;
+    -c-out: #1769aa;
+    -c-out-text: #ffffff;
+    -c-out-meta: #cfe3f5;
+    -c-in: #ffffff;
+    -c-in-text: #14243d;
+    -c-in-border: #dfe7f0;
+    -c-input: #f3f6fb;
+    -c-hover: #eef5fd;
+    -c-selected: #dcebfa;
+    -c-badge: #1769aa;
+    -c-banner: #fff6e0;
+    -c-banner-text: #7a4a06;
+    -c-thumb: #c3d0e0;
+    -fx-background-color: -c-bg;
+}
+
+.chat-root.dark {
+    -c-bg: #0d1420;
+    -c-panel: #141e2f;
+    -c-panel-alt: #1b2740;
+    -c-border: #25344d;
+    -c-text: #e7eef8;
+    -c-muted: #8b9db8;
+    -c-out: #2778bd;
+    -c-out-text: #ffffff;
+    -c-out-meta: #bcd6ee;
+    -c-in: #1e2b44;
+    -c-in-text: #e7eef8;
+    -c-in-border: #2a3a58;
+    -c-input: #1a2539;
+    -c-hover: #19253b;
+    -c-selected: #21365a;
+    -c-badge: #3a8fd8;
+    -c-banner: #3a2c10;
+    -c-banner-text: #f3cf8a;
+    -c-thumb: #34476a;
+}
+
+/* ----- sidebar ----- */
+.chat-sidebar { -fx-background-color: -c-panel; -fx-border-color: transparent -c-border transparent transparent; }
+.chat-sidebar-header { -fx-padding: 18px 18px 6px 18px; }
+.chat-title { -fx-text-fill: -c-text; -fx-font-size: 20px; -fx-font-weight: 800; }
+.chat-search { -fx-background-color: -c-input; -fx-border-color: -c-border; -fx-text-fill: -c-text;
+    -fx-prompt-text-fill: -c-muted; -fx-background-radius: 10px; -fx-border-radius: 10px; -fx-padding: 9px 12px; }
+.chat-search:focused { -fx-border-color: -c-badge; -fx-effect: none; }
+
+.chat-list { -fx-background-color: transparent; -fx-control-inner-background: transparent; -fx-border-color: transparent;
+    -fx-background-radius: 0; -fx-padding: 4px 0 0 0; }
+.chat-list .list-cell { -fx-background-color: transparent; -fx-background-radius: 0; -fx-padding: 12px 16px;
+    -fx-border-color: transparent; }
+.chat-list .list-cell:filled:hover { -fx-background-color: -c-hover; }
+.chat-list .list-cell:filled:selected, .chat-list .list-cell:filled:selected:hover,
+.chat-list:focused .list-cell:filled:selected { -fx-background-color: -c-selected; }
+.chat-list .placeholder .label { -fx-text-fill: -c-muted; }
+
+.conv-name { -fx-text-fill: -c-text; -fx-font-size: 14px; -fx-font-weight: bold; }
+.conv-preview { -fx-text-fill: -c-muted; -fx-font-size: 12px; }
+.conv-preview-unread { -fx-text-fill: -c-text; -fx-font-size: 12px; -fx-font-weight: bold; }
+.conv-time { -fx-text-fill: -c-muted; -fx-font-size: 11px; }
+.conv-time-unread { -fx-text-fill: -c-badge; -fx-font-size: 11px; -fx-font-weight: bold; }
+.conv-ride { -fx-text-fill: -c-muted; -fx-font-size: 11px; }
+.conv-unread { -fx-background-color: -c-badge; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;
+    -fx-background-radius: 20px; -fx-padding: 1px 7px; }
+.conv-status { -fx-font-size: 9px; -fx-font-weight: 800; -fx-padding: 1px 7px; -fx-background-radius: 20px; }
+.conv-status-live { -fx-background-color: #d1fae5; -fx-text-fill: #065f46; }
+.conv-status-done { -fx-background-color: -c-panel-alt; -fx-text-fill: -c-muted; }
+.chat-root.dark .conv-status-live { -fx-background-color: #0f3d2d; -fx-text-fill: #7ee0b0; }
+
+/* ----- conversation panel ----- */
+.chat-main { -fx-background-color: -c-bg; }
+.chat-header { -fx-background-color: -c-panel; -fx-padding: 12px 22px; -fx-border-color: transparent transparent -c-border transparent; }
+.chat-header-name { -fx-text-fill: -c-text; -fx-font-size: 16px; -fx-font-weight: bold; }
+.chat-header-sub { -fx-text-fill: -c-muted; -fx-font-size: 12px; }
+
+.chat-scroll { -fx-background-color: -c-bg; -fx-background: -c-bg; }
+.chat-scroll > .viewport { -fx-background-color: -c-bg; }
+.chat-messages { -fx-background-color: -c-bg; -fx-padding: 18px 22px; }
+.chat-root .scroll-bar .thumb { -fx-background-color: -c-thumb; }
+
+.bubble-out { -fx-background-color: -c-out; -fx-background-radius: 16px 16px 4px 16px; -fx-padding: 9px 13px 6px 13px; }
+.bubble-in { -fx-background-color: -c-in; -fx-border-color: -c-in-border; -fx-border-radius: 16px 16px 16px 4px;
+    -fx-background-radius: 16px 16px 16px 4px; -fx-padding: 9px 13px 6px 13px; }
+.bubble-text-out { -fx-text-fill: -c-out-text; -fx-font-size: 14px; }
+.bubble-text-in { -fx-text-fill: -c-in-text; -fx-font-size: 14px; }
+.bubble-meta-out { -fx-text-fill: -c-out-meta; -fx-font-size: 10px; }
+.bubble-meta-in { -fx-text-fill: -c-muted; -fx-font-size: 10px; }
+.day-chip { -fx-background-color: -c-panel-alt; -fx-text-fill: -c-muted; -fx-font-size: 11px; -fx-font-weight: bold;
+    -fx-background-radius: 12px; -fx-padding: 3px 12px; }
+
+/* ----- composer ----- */
+.chat-composer { -fx-background-color: -c-panel; -fx-padding: 12px 22px 14px 22px; -fx-border-color: -c-border transparent transparent transparent; }
+.chat-input { -fx-background-color: -c-input; -fx-control-inner-background: -c-input; -fx-border-color: -c-border;
+    -fx-text-fill: -c-text; -fx-prompt-text-fill: -c-muted; -fx-background-radius: 12px; -fx-border-radius: 12px; }
+.chat-input .content { -fx-background-color: -c-input; -fx-background-radius: 12px; }
+.chat-input .scroll-pane > .viewport { -fx-background-color: transparent; }
+.chat-input:focused { -fx-border-color: -c-badge; }
+.chat-counter { -fx-text-fill: -c-muted; -fx-font-size: 11px; }
+.chat-counter-over { -fx-text-fill: #ef4444; -fx-font-size: 11px; -fx-font-weight: bold; }
+.chat-hint { -fx-text-fill: -c-muted; -fx-font-size: 11px; }
+.chat-send { -fx-background-color: -c-out; -fx-text-fill: white; -fx-border-color: transparent; -fx-background-radius: 12px;
+    -fx-padding: 11px 22px; }
+.chat-send:hover { -fx-background-color: -c-badge; }
+.chat-send:pressed { -fx-background-color: -c-out; }
+.chat-send:disabled { -fx-opacity: 0.4; }
+
+.chat-banner { -fx-background-color: -c-banner; -fx-padding: 13px 22px; }
+.chat-banner-text { -fx-text-fill: -c-banner-text; -fx-font-size: 13px; -fx-font-weight: bold; }
+
+.chat-icon-button { -fx-background-color: -c-panel-alt; -fx-border-color: -c-border; -fx-text-fill: -c-text;
+    -fx-background-radius: 20px; -fx-border-radius: 20px; -fx-padding: 6px 14px; -fx-font-size: 12px; }
+.chat-icon-button:hover { -fx-background-color: -c-hover; }
+.chat-icon-button:pressed { -fx-background-color: -c-selected; }
+
+.chat-empty-title { -fx-text-fill: -c-text; -fx-font-size: 18px; -fx-font-weight: 800; }
+.chat-empty-text { -fx-text-fill: -c-muted; -fx-font-size: 13px; -fx-text-alignment: center; }
+.chat-no-messages { -fx-text-fill: -c-muted; -fx-font-size: 13px; -fx-text-alignment: center; }
